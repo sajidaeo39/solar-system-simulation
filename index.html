@@ -21,36 +21,39 @@
   .quizMsg{font-weight:700;min-height:24px;color:#ffd75e}
   footer{color:#8fa0c9;font-size:13px;margin-top:16px}
   @media(max-width:560px){.row label{flex-basis:110px}h1{font-size:20px}}
+@font-face{font-family:'Jameel Noori Nastaleeq';src:url('https://cdn.jsdelivr.net/npm/jameel-noori/fonts/jameel-noori-nastaleeq4.woff2') format('woff2');font-display:swap}
+.urdu,[lang=ur]{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;line-height:2.1;direction:rtl;text-align:right}
+@media(min-width:1024px){main{max-width:1200px}}
 </style>
 </head>
 <body>
 <main>
-  <h1>Solar System — Nizam-e-Shamsi</h1>
-  <p class="sub">Suraj ke gird 8 planets ghoom rahe hain. Kisi planet par click ya tap karo, us ki maloomat neeche aa jayegi!</p>
+  <h1 class="urdu" dir="rtl" lang="ur">نظام شمسی (Solar System)</h1>
+  <p class="sub urdu" dir="rtl" lang="ur">سورج کے گرد 8 سیارے گھوم رہے ہیں۔ کسی سیارے پر کلک یا ٹیپ کریں، اس کی معلومات نیچے آ جائیں گی!</p>
   <canvas id="sky" width="800" height="560"></canvas>
-  <div class="row"><label>Raftar (Speed)</label><input id="speed" type="range" min="0" max="100" value="30"><span class="val" id="speedV">30</span></div>
+  <div class="row"><label class="urdu" dir="rtl" lang="ur">رفتار (Speed)</label><input id="speed" type="range" min="0" max="100" value="30"><span class="val" id="speedV">30</span></div>
   <div class="row">
-    <button id="pauseBtn">⏸ Roko</button>
-    <button id="labelBtn" class="on">Naam: ON</button>
+    <button id="pauseBtn">⏸ روکیں</button>
+    <button id="labelBtn" class="on">نام: ON</button>
     <button id="orbitBtn" class="on">Orbit: ON</button>
   </div>
-  <div id="info"><h2>Planet chuno 👆</h2><p>Upar kisi planet par tap karo — us ka naam, size aur suraj se doori yahan dikhegi.</p></div>
-  <section class="quiz">
-    <h2>Quiz</h2>
-    <p><strong>Sawal 1:</strong> Suraj ke sab se qareeb planet konsa hai?</p>
+  <div id="info" class="urdu" dir="rtl" lang="ur"><h2>سیارہ منتخب کریں 👆</h2><p>اوپر کسی سیارے پر ٹیپ کریں — اس کا نام، حجم اور سورج سے دوری یہاں نظر آئے گی۔</p></div>
+  <section class="quiz urdu" dir="rtl" lang="ur">
+    <h2>کوئز</h2>
+    <p><strong>سوال 1:</strong> سورج کے سب سے قریب سیارہ کون سا ہے؟</p>
     <button onclick="answer(1,false)">A) Venus</button>
     <button onclick="answer(1,true)">B) Mercury</button>
     <button onclick="answer(1,false)">C) Mars</button>
     <p class="quizMsg" id="quizMsg1"></p>
-    <p><strong>Sawal 2:</strong> Solar system ka sab se bara planet konsa hai?</p>
+    <p><strong>سوال 2:</strong> نظام شمسی کا سب سے بڑا سیارہ کون سا ہے؟</p>
     <button onclick="answer(2,false)">A) Saturn</button>
     <button onclick="answer(2,true)">B) Jupiter</button>
     <button onclick="answer(2,false)">C) Earth</button>
     <p class="quizMsg" id="quizMsg2"></p>
-    <p><strong>Sawal 3:</strong> Earth suraj ke gird ek chakkar kitne din mein pura karti hai?</p>
-    <button onclick="answer(3,false)">A) 30 din</button>
-    <button onclick="answer(3,false)">B) 100 din</button>
-    <button onclick="answer(3,true)">C) 365 din</button>
+    <p><strong>سوال 3:</strong> زمین سورج کے گرد ایک چکر کتنے دن میں پورا کرتی ہے؟</p>
+    <button onclick="answer(3,false)">A) 30 دن</button>
+    <button onclick="answer(3,false)">B) 100 دن</button>
+    <button onclick="answer(3,true)">C) 365 دن</button>
     <p class="quizMsg" id="quizMsg3"></p>
   </section>
   <footer>Sajid The Educational Helper — Interactive Science Simulation</footer>
@@ -61,21 +64,21 @@ const cv=$('sky'),ctx=cv.getContext('2d');
 const CX=400,CY=280;
 // orbit radius, size, color, speed (relative), info
 const planets=[
- {name:'Mercury',ur:'Atarad',orbit:52,size:5,color:'#b8a89a',speed:4.15,dist:'57.9 million km',year:'88 din',fact:'Suraj ke sab se qareeb aur sab se chota planet.'},
- {name:'Venus',ur:'Zuhra',orbit:76,size:8,color:'#e8c47a',speed:1.62,dist:'108.2 million km',year:'225 din',fact:'Sab se garam planet, ghane badlon se dhaka hua.'},
- {name:'Earth',ur:'Zameen',orbit:102,size:8.5,color:'#4da3ff',speed:1,dist:'149.6 million km',year:'365 din',fact:'Hamara ghar — abhi tak zindagi sirf yahin mili hai.'},
- {name:'Mars',ur:'Mareekh',orbit:128,size:7,color:'#e06a3b',speed:0.53,dist:'227.9 million km',year:'687 din',fact:'Surkh planet, is ki mitti mein loha (iron) zyada hai.'},
- {name:'Jupiter',ur:'Mushtari',orbit:162,size:17,color:'#d8a97a',speed:0.084,dist:'778.5 million km',year:'12 saal',fact:'Sab se bara planet — is par ek bara surkh toofan hai.'},
- {name:'Saturn',ur:'Zuhal',orbit:198,size:14,color:'#e6d29a',speed:0.034,dist:'1.43 billion km',year:'29 saal',fact:'Apne khoobsurat chhallon (rings) ki wajah se mashhoor hai.',rings:true},
- {name:'Uranus',ur:'Uranus',orbit:232,size:11,color:'#8fd8dd',speed:0.012,dist:'2.87 billion km',year:'84 saal',fact:'Ye planet let kar ghoomta hai, jaise ludhakta hua.'},
- {name:'Neptune',ur:'Neptune',orbit:262,size:11,color:'#4d6bff',speed:0.006,dist:'4.50 billion km',year:'165 saal',fact:'Suraj se sab se door aur sab se tez hawaon wala planet.'}
+ {name:'Mercury',ur:'عطارد',orbit:52,size:5,color:'#b8a89a',speed:4.15,dist:'57.9 million km',year:'88 دن',fact:'سورج کے سب سے قریب اور سب سے چھوٹا سیارہ۔'},
+ {name:'Venus',ur:'زہرہ',orbit:76,size:8,color:'#e8c47a',speed:1.62,dist:'108.2 million km',year:'225 دن',fact:'سب سے گرم سیارہ، گھنے بادلوں سے ڈھکا ہوا۔'},
+ {name:'Earth',ur:'زمین',orbit:102,size:8.5,color:'#4da3ff',speed:1,dist:'149.6 million km',year:'365 دن',fact:'ہمارا گھر — ابھی تک زندگی صرف یہیں ملی ہے۔'},
+ {name:'Mars',ur:'مریخ',orbit:128,size:7,color:'#e06a3b',speed:0.53,dist:'227.9 million km',year:'687 دن',fact:'سرخ سیارہ، اس کی مٹی میں لوہا زیادہ ہے۔'},
+ {name:'Jupiter',ur:'مشتری',orbit:162,size:17,color:'#d8a97a',speed:0.084,dist:'778.5 million km',year:'12 سال',fact:'سب سے بڑا سیارہ — اس پر ایک بڑا سرخ طوفان ہے۔'},
+ {name:'Saturn',ur:'زحل',orbit:198,size:14,color:'#e6d29a',speed:0.034,dist:'1.43 billion km',year:'29 سال',fact:'اپنے خوبصورت چھلوں کی وجہ سے مشہور ہے۔',rings:true},
+ {name:'Uranus',ur:'یورینس',orbit:232,size:11,color:'#8fd8dd',speed:0.012,dist:'2.87 billion km',year:'84 سال',fact:'یہ سیارہ لیٹ کر گھومتا ہے، جیسے لڑھکتا ہوا۔'},
+ {name:'Neptune',ur:'نیپچون',orbit:262,size:11,color:'#4d6bff',speed:0.006,dist:'4.50 billion km',year:'165 سال',fact:'سورج سے سب سے دور اور سب سے تیز ہواؤں والا سیارہ۔'}
 ];
 planets.forEach((p,i)=>p.angle=i*0.9+0.4);
 const stars=Array.from({length:160},()=>({x:Math.random()*800,y:Math.random()*560,r:Math.random()*1.4+0.3}));
 let speed=30,paused=false,labels=true,orbits=true,selected=null,last=performance.now();
 $('speed').addEventListener('input',e=>{speed=+e.target.value;$('speedV').textContent=speed;});
-$('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'▶ Chalao':'⏸ Roko';};
-$('labelBtn').onclick=e=>{labels=!labels;e.target.textContent='Naam: '+(labels?'ON':'OFF');e.target.classList.toggle('on',labels);};
+$('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'▶ چلائیں':'⏸ روکیں';};
+$('labelBtn').onclick=e=>{labels=!labels;e.target.textContent='نام: '+(labels?'ON':'OFF');e.target.classList.toggle('on',labels);};
 $('orbitBtn').onclick=e=>{orbits=!orbits;e.target.textContent='Orbit: '+(orbits?'ON':'OFF');e.target.classList.toggle('on',orbits);};
 function pos(p){return{x:CX+Math.cos(p.angle)*p.orbit,y:CY+Math.sin(p.angle)*p.orbit};}
 function draw(now){
@@ -91,7 +94,7 @@ function draw(now){
   g.addColorStop(0,'#fff6c9');g.addColorStop(0.45,'#ffd23e');g.addColorStop(1,'rgba(255,140,0,0)');
   ctx.fillStyle=g;ctx.beginPath();ctx.arc(CX,CY,44,0,7);ctx.fill();
   ctx.fillStyle='#ffcf3f';ctx.beginPath();ctx.arc(CX,CY,24,0,7);ctx.fill();
-  if(labels){ctx.fillStyle='#ffe9a8';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText('Sun (Suraj)',CX,CY+42);}
+  if(labels){ctx.fillStyle='#ffe9a8';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText('Sun (سورج)',CX,CY+42);}
   planets.forEach(p=>{
     const{x,y}=pos(p);
     if(p.rings){ctx.strokeStyle='rgba(230,210,154,.85)';ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(x,y,p.size*1.9,p.size*0.55,-0.35,0,7);ctx.stroke();ctx.lineWidth=1;}
@@ -110,14 +113,14 @@ function pick(clientX,clientY){
   if(best&&bd<Math.max(26,best.size+14)){
     selected=best;
     $('info').innerHTML='<h2>'+best.name+' ('+best.ur+')</h2>'+
-      '<p><strong>Suraj se doori:</strong> '+best.dist+'</p>'+
-      '<p><strong>Ek chakkar (saal):</strong> '+best.year+'</p>'+
+      '<p><strong>سورج سے دوری:</strong> '+best.dist+'</p>'+
+      '<p><strong>ایک چکر (سال):</strong> '+best.year+'</p>'+
       '<p>'+best.fact+'</p>';
   }
 }
 cv.addEventListener('click',e=>pick(e.clientX,e.clientY));
 cv.addEventListener('touchstart',e=>{const t=e.touches[0];pick(t.clientX,t.clientY);},{passive:true});
-function answer(n,ok){$('quizMsg'+n).textContent=ok?'✅ Bilkul sahi! Shabash!':'❌ Galat — dobara socho!';}
+function answer(n,ok){$('quizMsg'+n).textContent=ok?'✅ بالکل صحیح! شاباش!':'❌ غلط — دوبارہ سوچیں!';}
 </script>
 </body>
 </html>
